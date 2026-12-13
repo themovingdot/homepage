@@ -1,6 +1,11 @@
 // Mounts the shared Project Copilot (repo themovingdot/website-copilot) on the homepage.
 // The widget and API live on the Copilot Worker; the homepage adapter is sites/homepage.mjs there.
-const BASE = 'https://project-copilot-staging.zhwlxl.workers.dev';   // switch to the production Worker once it serves /v1/
+// The live site uses the production Worker; previews and local copies use staging, so a staging release never
+// reaches real visitors. Widget and API come from the same Worker.
+const LIVE_HOSTS = ['themovingdot.com', 'www.themovingdot.com'];
+const BASE = LIVE_HOSTS.includes(location.hostname)
+    ? 'https://project-copilot.zhwlxl.workers.dev'
+    : 'https://project-copilot-staging.zhwlxl.workers.dev';
 
 const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: BASE + '/v1/floating-copilot.css' });
 document.head.append(css);
